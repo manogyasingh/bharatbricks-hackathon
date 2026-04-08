@@ -6,6 +6,32 @@ AI-powered PDF form filling with voice support for Indian languages. Upload a PD
 
 ## Architecture
 
+```mermaid
+graph LR
+    subgraph "Frontend"
+        React["React SPA"]
+    end
+    subgraph "Backend"
+        API["FastAPI"]
+    end
+    subgraph "AI Services"
+        Gemini["Gemini Flash<br/>Form Detection"]
+        Sarvam["Sarvam AI<br/>Voice I/O"]
+    end
+    subgraph "Databricks Platform"
+        Volumes["Unity Catalog<br/>Volumes"]
+        Delta["Delta Lake<br/>Tables"]
+        SQL["SQL<br/>Warehouse"]
+    end
+    React -->|"REST API"| API
+    API -->|"Vision API"| Gemini
+    API -->|"TTS / STT"| Sarvam
+    API -->|"File Storage"| Volumes
+    API -->|"SQL Connector"| SQL
+    SQL -->|"Read/Write"| Delta
+```
+
+
 ```
 ┌─────────────────────────────────────────────────┐
 │  React Frontend (Vite)                          │
